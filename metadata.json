@@ -1,0 +1,6 @@
+{
+  "name": "CropSteering 4.2",
+  "description": "작물 생육 조향 자율 판단 및 제어(GBI 형태·대사 진단, C/N율 재배치, 5대 조향 레버 처방, 가드레일 및 종료 판정) 시뮬레이터",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
