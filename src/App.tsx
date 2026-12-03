@@ -14,8 +14,9 @@ import { OverviewConsole } from './components/OverviewConsole';
 import { DiagnosisView } from './components/DiagnosisView';
 import { PrescriptionView } from './components/PrescriptionView';
 import { RegistryAndEngineView } from './components/RegistryAndEngineView';
+import { SwingAnalysisView } from './components/SwingAnalysisView';
 
-type ActiveTab = 'overview' | 'diagnosis' | 'prescription' | 'registry';
+type ActiveTab = 'overview' | 'diagnosis' | 'prescription' | 'swing' | 'registry';
 
 function createInitialContext(presetIndex = 0): {
   input: SteeringInput;
@@ -270,6 +271,7 @@ export default function App() {
     { id: 'overview', label: '종합 관제' },
     { id: 'diagnosis', label: '생육 진단' },
     { id: 'prescription', label: '5대 레버 처방' },
+    { id: 'swing', label: '스윙 분석·예측' },
     { id: 'registry', label: '변수코드·엔진' },
   ];
 
@@ -383,12 +385,14 @@ export default function App() {
 
       {/* Main Split Workspace */}
       <main className="flex-1 w-full max-w-[1480px] mx-auto px-6 py-6 flex flex-col lg:flex-row items-start gap-6">
-        <ControlSidebar
-          input={input}
-          ext={ext}
-          onChangeInput={handleChangeInput}
-          onChangeExt={handleChangeExt}
-        />
+        {activeTab !== 'swing' && (
+          <ControlSidebar
+            input={input}
+            ext={ext}
+            onChangeInput={handleChangeInput}
+            onChangeExt={handleChangeExt}
+          />
+        )}
 
         {activeTab === 'overview' && (
           <OverviewConsole
@@ -415,6 +419,8 @@ export default function App() {
             onSelectSpCoordinate={handleSelectSpCoordinate}
           />
         )}
+
+        {activeTab === 'swing' && <SwingAnalysisView />}
 
         {activeTab === 'registry' && (
           <RegistryAndEngineView input={input} ext={ext} evaluation={evaluation} />
